@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>website</title>
+    <link rel="stylesheet" href="./nike.css">
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background:#f5f5f5;}
+    header { 
+        display: flex; 
+        justify-content: space-between;
+        align-items: center; 
+        padding: 20px; 
+        background: #d9dbdd;
+        color: rgb(0, 0, 0); 
+    }
+    .h1 { font-size: 24px; }
+      .menu-btn {
+        font-size: 24px;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        background: #e0e0e0;
+      }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="h1">SPARE PARTS MANAGEMENT</h1>
+        <button class="menu-btn"><i>=</i></button>
+    </header>
+    <div class="toolbar">
+      <div class="search">
+          <input type="text" placeholder="search">
+      </div>
+      <button class="icon-btn">#</button>
+      <button class="icon-btn">#</button>
+      </div>
+</body>
+<script>
+    
+const sampleSpareParts = [
+  { id: 'SP001', name: 'Brake Pad', partNumber: 'BP-1001', description: 'Front brake pad set', price: 120.5, quantity: 25, supplier: 'Supplier A', expiry: '2026-12-31', status: 'Active' },
+  { id: 'SP002', name: 'Oil Filter', partNumber: 'OF-2002', description: 'High-flow oil filter', price: 45.0, quantity: 100, supplier: 'Supplier B', expiry: '2027-03-15', status: 'Active' },
+  { id: 'SP003', name: 'Air Filter', partNumber: 'AF-3003', description: 'Cabin air filter', price: 35.75, quantity: 60, supplier: 'Supplier C', expiry: '2027-01-20', status: 'Inactive' },
+  { id: 'SP004', name: 'Battery - 12V', partNumber: 'BAT-4004', description: '12V lead-acid battery', price: 220.0, quantity: 12, supplier: 'Supplier D', expiry: '2028-05-10', status: 'Active' },
+  { id: 'SP005', name: 'Headlight Bulb', partNumber: 'HB-5005', description: 'Halogen headlight bulb', price: 18.25, quantity: 200, supplier: 'Supplier E', expiry: '2029-11-11', status: 'Active' },
+  { id: 'SP006', name: 'Spark Plug', partNumber: 'SPG-6006', description: 'Iridium spark plug', price: 12.0, quantity: 500, supplier: 'Supplier F', expiry: '2030-07-01', status: 'Active' },
+  { id: 'SP007', name: 'Fuel Pump', partNumber: 'FP-7007', description: 'Electric fuel pump', price: 185.0, quantity: 8, supplier: 'Supplier G', expiry: '2026-09-09', status: 'Inactive' },
+  { id: 'SP008', name: 'Timing Belt', partNumber: 'TB-8008', description: 'Timing belt kit', price: 95.0, quantity: 30, supplier: 'Supplier H', expiry: '2028-04-04', status: 'Active' },
+  { id: 'SP009', name: 'Alternator', partNumber: 'ALT-9009', description: 'Alternator assembly', price: 320.0, quantity: 6, supplier: 'Supplier I', expiry: '2029-02-14', status: 'Active' },
+  { id: 'SP010', name: 'Radiator Hose', partNumber: 'RH-1010', description: 'Upper radiator hose', price: 25.5, quantity: 75, supplier: 'Supplier J', expiry: '2026-10-30', status: 'Active' },
+  { id: 'SP011', name: 'Wheel Bearing', partNumber: 'WB-1111', description: 'Front wheel bearing', price: 48.0, quantity: 40, supplier: 'Supplier K', expiry: '2027-12-12', status: 'Active' },
+  { id: 'SP012', name: 'Clutch Plate', partNumber: 'CP-1212', description: 'Clutch plate assembly', price: 260.0, quantity: 5, supplier: 'Supplier L', expiry: '2028-08-18', status: 'Inactive' },
+  { id: 'SP013', name: 'Brake Disc', partNumber: 'BD-1313', description: 'Front brake disc', price: 85.0, quantity: 22, supplier: 'Supplier M', expiry: '2029-06-06', status: 'Active' },
+  { id: 'SP014', name: 'AC Compressor', partNumber: 'AC-1414', description: 'Air conditioning compressor', price: 450.0, quantity: 4, supplier: 'Supplier N', expiry: '2030-01-01', status: 'Active' },
+  { id: 'SP015', name: 'Fuel Filter', partNumber: 'FF-1515', description: 'Inline fuel filter', price: 22.0, quantity: 120, supplier: 'Supplier O', expiry: '2026-07-07', status: 'Active' },
+  { id: 'SP016', name: 'Brake Fluid', partNumber: 'BF-1616', description: 'DOT4 brake fluid 1L', price: 9.5, quantity: 300, supplier: 'Supplier P', expiry: '2025-12-31', status: 'Active' },
+  { id: 'SP017', name: 'Power Steering Fluid', partNumber: 'PSF-1717', description: 'Power steering fluid 1L', price: 11.75, quantity: 80, supplier: 'Supplier Q', expiry: '2026-03-03', status: 'Inactive' },
+  { id: 'SP018', name: 'Serpentine Belt', partNumber: 'SB-1818', description: 'Serpentine belt', price: 40.0, quantity: 60, supplier: 'Supplier R', expiry: '2028-09-09', status: 'Active' },
+  { id: 'SP019', name: 'Head Gasket', partNumber: 'HG-1919', description: 'Cylinder head gasket', price: 150.0, quantity: 10, supplier: 'Supplier S', expiry: '2029-04-04', status: 'Active' },
+  { id: 'SP020', name: 'Oil Drain Plug', partNumber: 'ODP-2020', description: 'Magnetic oil drain plug', price: 6.25, quantity: 400, supplier: 'Supplier T', expiry: '2031-01-01', status: 'Active' }
+];
+
+// Save to localStorage if empty
+try {
+  if (!localStorage.getItem('spareParts')) {
+    localStorage.setItem('spareParts', JSON.stringify(sampleSpareParts));
+  }
+} catch (e) {
+  console.error('Failed to initialize spareParts in localStorage', e);
+}
+</script>
+</html>
